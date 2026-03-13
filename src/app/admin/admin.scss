@@ -1,0 +1,46 @@
+@import '../../styles.scss';
+
+// Glassmorphism Styles
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px -10px rgba(0, 63, 122, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 50px -15px rgba(0, 63, 122, 0.12);
+    border: 1px solid rgba(0, 63, 122, 0.1);
+  }
+}
+
+.organic-shape {
+  background: rgba(0, 63, 122, 0.03);
+  backdrop-filter: blur(40px);
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(0, 63, 122, 0.05);
+}
+
+// Accordion transitions
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-open {
+  .accordion-content {
+    max-height: 2000px; // Arbitrary large height for smooth transition
+  }
+  
+  // Also rotate the expand icon when open
+  .material-symbols-outlined.rotate-180 {
+      transform: rotate(180deg);
+  }
+}

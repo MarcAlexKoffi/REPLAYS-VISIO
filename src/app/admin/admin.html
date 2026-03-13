@@ -1,0 +1,206 @@
+<div class="bg-slate-50 min-h-screen font-display selection:bg-inst-blue selection:text-white relative p-8">
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-[5%] -left-[10%] w-[50%] h-[50%] organic-shape animate-float"></div>
+        <div class="absolute top-[40%] -right-[5%] w-[40%] h-[50%] organic-shape animate-float"
+            style="animation-delay: -2s; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;"></div>
+        <div
+            class="absolute bottom-1/4 left-1/4 w-[600px] h-[600px] bg-blue-100/20 rounded-full blur-[120px] animate-pulse-soft">
+        </div>
+    </div>
+    
+    <main class="max-w-7xl mx-auto">
+        <!-- BEGIN: DashboardIntro -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-black text-inst-blue tracking-tight mb-3">Gestion <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-inst-blue to-blue-400">Contenus</span>
+                </h1>
+                <p class="text-slate-500 font-light max-w-md">Pilotez vos unités d'enseignement et ressources
+                    pédagogiques avec une fluidité totale.</p>
+            </div>
+            <div class="flex gap-3">
+                <button
+                    class="px-6 py-3 bg-inst-blue text-white text-sm font-bold rounded-2xl shadow-xl shadow-inst-blue/25 hover:shadow-2xl hover:translate-y-[-2px] transition-all">
+                    + Ajouter une UE
+                </button>
+                <button
+                    class="px-6 py-3 bg-white text-inst-blue border border-slate-200 text-sm font-bold rounded-2xl hover:bg-slate-50 transition-all">
+                    + Nouveau Module
+                </button>
+            </div>
+        </div>
+        <!-- END: DashboardIntro -->
+        <!-- BEGIN: KPIStats -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="glass-card p-8 rounded-[2rem] flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-inst-blue/5 flex items-center justify-center text-inst-blue">
+                    <span class="material-symbols-outlined text-3xl">menu_book</span>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Unités (UE)</p>
+                    <p class="text-4xl font-black text-inst-blue">12</p>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-inst-blue/5 flex items-center justify-center text-inst-blue">
+                    <span class="material-symbols-outlined text-3xl">videocam</span>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Vidéos</p>
+                    <p class="text-4xl font-black text-inst-blue">148</p>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-[2rem] flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-inst-blue/5 flex items-center justify-center text-inst-blue">
+                    <span class="material-symbols-outlined text-3xl">visibility</span>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">Vues Totales</p>
+                    <p class="text-4xl font-black text-inst-blue">4.2k</p>
+                </div>
+            </div>
+        </section>
+        <!-- END: KPIStats -->
+        <!-- BEGIN: ContentManagement -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between mb-8 px-2">
+                <h2 class="text-xl font-bold text-inst-blue">Unités d'Enseignement</h2>
+                <div class="relative">
+                    <input
+                        class="block w-72 pl-12 pr-4 py-3 bg-white/50 border-none rounded-2xl focus:ring-2 focus:ring-inst-blue/10 text-sm placeholder-slate-400 shadow-sm"
+                        placeholder="Filtrer les unités..." type="text" />
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <!-- UE 1 -->
+                <div class="glass-card rounded-[2rem] overflow-hidden group" [class.accordion-open]="isOpen(1)"
+                    data-purpose="ue-item">
+                    <button class="w-full flex items-center justify-between p-6 md:p-8 hover:bg-white/40 transition-colors"
+                        (click)="toggleAccordion(1)">
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-14 h-14 bg-inst-blue/5 rounded-2xl flex items-center justify-center font-black text-inst-blue text-lg shadow-inner">
+                                01</div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-inst-blue group-hover:text-blue-500 transition-colors">
+                                    Gestion de Projet IT</h3>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1">4 Modules • 24
+                                    Vidéos • Mis à jour hier</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span
+                                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-100 text-emerald-700">Publié</span>
+                            <span
+                                class="material-symbols-outlined text-slate-400 group-hover:translate-y-1 transition-transform"
+                                [class.rotate-180]="isOpen(1)">expand_more</span>
+                        </div>
+                    </button>
+                    <div class="accordion-content bg-slate-50/30">
+                        <div class="p-8 space-y-4">
+                            <div
+                                class="bg-white/60 p-6 rounded-3xl border border-white/50 shadow-sm flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="w-10 h-10 bg-inst-blue text-white rounded-xl flex items-center justify-center text-xs font-black">M1</span>
+                                    <h4 class="font-bold text-slate-700">Introduction aux Méthodes Agiles</h4>
+                                </div>
+                                <div class="flex gap-4">
+                                    <button
+                                        class="text-xs font-black uppercase tracking-widest text-inst-blue hover:opacity-70">Editer</button>
+                                    <button
+                                        class="text-xs font-black uppercase tracking-widest text-red-400 hover:text-red-600">Supprimer</button>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full py-4 border-2 border-dashed border-slate-200 rounded-3xl text-sm font-bold text-slate-400 hover:border-inst-blue/30 hover:text-inst-blue transition-all">
+                                + Nouveau Module
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- UE 2 (Open State) -->
+                <div class="glass-card rounded-[2rem] overflow-hidden" [class.accordion-open]="isOpen(2)"
+                    data-purpose="ue-item">
+                    <button class="w-full flex items-center justify-between p-6 md:p-8 bg-white/40"
+                        (click)="toggleAccordion(2)">
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-14 h-14 bg-inst-blue/5 rounded-2xl flex items-center justify-center font-black text-inst-blue text-lg">
+                                02</div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-inst-blue">Développement Web Avancé</h3>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1">6 Modules • 42
+                                    Vidéos • Il y a 2h</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span
+                                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-100 text-emerald-700">Publié</span>
+                            <span class="material-symbols-outlined text-slate-400"
+                                [class.rotate-180]="isOpen(2)">expand_more</span>
+                        </div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-12 flex flex-col items-center justify-center text-slate-400">
+                            <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6 animate-pulse">
+                                <span class="material-symbols-outlined text-3xl opacity-30">sync</span>
+                            </div>
+                            <p class="text-sm font-medium italic">Chargement des ressources en cours...</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- UE 3 (Draft) -->
+                <div class="glass-card rounded-[2rem] overflow-hidden opacity-60 grayscale hover:grayscale-0 transition-all"
+                    [class.accordion-open]="isOpen(3)" data-purpose="ue-item">
+                    <button class="w-full flex items-center justify-between p-6 md:p-8" (click)="toggleAccordion(3)">
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-14 h-14 bg-slate-200 rounded-2xl flex items-center justify-center font-black text-slate-400 text-lg">
+                                03</div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold text-slate-700">Intelligence Artificielle</h3>
+                                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1">0 Modules • Créé
+                                    le 12/03</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span
+                                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-500">Brouillon</span>
+                            <span class="material-symbols-outlined text-slate-300"
+                                [class.rotate-180]="isOpen(3)">expand_more</span>
+                        </div>
+                    </button>
+                    <!-- Added content container for consistency even if draft -->
+                     <div class="accordion-content">
+                        <div class="p-8 space-y-4">
+                           <p class="text-slate-400 text-center text-sm italic">Brouillon vide...</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+        <!-- END: ContentManagement -->
+    </main>
+    <!-- BEGIN: Footer -->
+    <footer class="mt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-12">
+            <div class="pt-8 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">© 2024 UDMCI DIGITAL — Système
+                    de Replays</p>
+                <div class="flex items-center gap-8">
+                    <a class="text-[11px] font-bold text-slate-400 hover:text-inst-blue uppercase tracking-widest transition-colors"
+                        href="#">Support</a>
+                    <a class="text-[11px] font-bold text-slate-400 hover:text-inst-blue uppercase tracking-widest transition-colors"
+                        href="#">Docs</a>
+                    <a class="text-[11px] font-bold text-slate-400 hover:text-inst-blue uppercase tracking-widest transition-colors"
+                        href="#">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Footer -->
+</div>
